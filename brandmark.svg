@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 112" role="img" aria-labelledby="title">
+  <title id="title">ARTA Solar symbol</title>
+  <defs><linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9c00"/><stop offset="1" stop-color="#ff7600"/></linearGradient></defs>
+  <path fill="url(#orange)" d="M55 5Q59-2 63 5L88 48H30L55 5ZM24 59H54V82H11L24 59ZM64 59H94L107 82H64V59ZM5 93H54V110H4Q0 110 2 106L5 93ZM64 93H113L116 106Q118 110 113 110H64V93Z"/>
+</svg>

@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1110">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="ARTA Solar provides independent solar proposal reviews, preliminary design advice, and performance assessments for homeowners.">
+  <meta property="og:title" content="ARTA Solar — Know before you go solar.">
+  <title>ARTA Solar — Know before you go solar.</title>
+  <link rel="icon" href="./arta-triangle.png" type="image/png">
+  <link rel="apple-touch-icon" href="./arta-triangle.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=22">
+  <script defer src="./localization.js?v=22"></script>
+  <script defer src="./site.js?v=22"></script>
+</head>
+<body>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="ARTA Solar home">
+        <img src="./arta-logo.png" alt="ARTA" width="133" height="52">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#report">The report</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta magnetic" href="https://wattara-rumah-arta.priartaheinstein.chatgpt.site" target="_blank" rel="noopener noreferrer">
+          <span>Free solar calculator</span><span class="sr-only"> (opens in a new tab)</span>
+          <svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-tools">
+        <label class="language-control">
+          <span class="sr-only">Language</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>
+          <select id="language-choice" aria-label="Choose language" translate="no">
+            <option value="en">English</option>
+            <option value="id">Bahasa Indonesia</option>
+          </select>
+        </label>
+        <button class="menu-button" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+          <i></i><i></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==========================================================
+         HERO v2.0 — DUAL-FOCUS HELIOSTAT STAGE & LIVING ZOOM SUN
+         ========================================================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title" data-focus="neutral">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="atmo-wash atmo-left"></div>
+        <div class="atmo-wash atmo-right"></div>
+        <div class="atmo-grid"></div>
+      </div>
+
+      <div class="wrap hero-shell">
+        <!-- Top Editorial Telemetry Pill -->
+        <div class="hero-top-bar">
+          <div class="telemetry-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="kicker-inline">ARTA SOLAR / INDEPENDENT ADVISORY</span>
+            <span class="telemetry-divider" aria-hidden="true">·</span>
+            <span class="telemetry-readout" id="hero-telemetry" translate="no">AZ 180° · 1.00×</span>
+          </div>
+        </div>
+
+        <!-- Primary Headline -->
+        <div class="hero-headline-block">
+          <h1 id="hero-title">Solar decisions.<br><em>Made clearer.</em></h1>
+          <p class="hero-sub">Independent solar advice. From your first quote to your next decision.</p>
+        </div>
+
+        <!-- Interactive Dual-Focus Stage (Left: Verify | Center: 3D Heliostat + Zoom Sun | Right: Plan) -->
+        <div class="hero-stage" id="hero-stage" aria-label="Abstract solar roof illustration">
+          <!-- LEFT POLE: VERIFY -->
+          <button type="button" class="stage-pole pole-left" data-hero-pole="left" data-service="verify" aria-label="Explore ARTA Verify details">
+            <span class="pole-meta"><span class="pole-ring" aria-hidden="true"></span>01 — HAVE A QUOTE?</span>
+            <span class="pole-word">Verify<em>.</em></span>
+            <span class="pole-caption">Know what you’re buying.</span>
+            <span class="pole-price-pill"><span>FROM</span> <strong id="hero-verify-price">$74.50</strong> <i aria-hidden="true">→</i></span>
+          </button>
+
+          <!-- CENTERPIECE: LIVING ZOOMING SUN + 3D MOTORIZED HELIOSTAT -->
+          <div class="heliostat-core" id="heliostat-core" role="button" tabindex="0" aria-label="Zoom solar core">
+            <div class="solar-beacon" id="solar-beacon">
+              <div class="corona corona-outer" aria-hidden="true"></div>
+              <div class="corona corona-mid" aria-hidden="true"></div>
+              <div class="compass-orbit" aria-hidden="true">
+                <svg viewBox="0 0 320 320">
+                  <circle cx="160" cy="160" r="146" stroke-dasharray="2 10"/>
+                  <circle cx="160" cy="160" r="122" stroke-dasharray="1 18"/>
+                  <path d="M160 6v14M160 300v14M6 160h14M300 160h14"/>
+                </svg>
+              </div>
+              <div class="living-sun" aria-hidden="true">
+                <img src="./sun-surface.svg" width="320" height="320" alt="">
+                <span class="sun-flare"></span>
+              </div>
+            </div>
+
+            <!-- 3D Gimbal Solar Panel Array that pivots smoothly left & right -->
+            <div class="heliostat-gimbal" aria-hidden="true">
+              <div class="gimbal-beam beam-left"></div>
+              <div class="gimbal-beam beam-right"></div>
+              <div class="gimbal-head">
+                <div class="gimbal-frame">
+                  <div class="gimbal-ridge">
+                    <span class="gimbal-badge" translate="no">ARTA · PV</span>
+                    <span class="gimbal-led"></span>
+                  </div>
+                  <div class="gimbal-cells">
+                    <i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="gimbal-glare"></div>
+                </div>
+                <div class="gimbal-shadow"></div>
+              </div>
+              <div class="gimbal-pedestal">
+                <span class="pedestal-neck"></span>
+                <span class="pedestal-base"></span>
+              </div>
+            </div>
+
+            <div class="core-hint" id="core-hint">
+              <span class="hint-desktop">Move left or right · Hover sun to zoom</span>
+              <span class="hint-mobile">Tap left or right · Tap sun to zoom</span>
+            </div>
+          </div>
+
+          <!-- RIGHT POLE: PLAN -->
+          <button type="button" class="stage-pole pole-right" data-hero-pole="right" data-service="plan" aria-label="Explore ARTA Plan details">
+            <span class="pole-meta">02 — STARTING FRESH?<span class="pole-ring" aria-hidden="true"></span></span>
+            <span class="pole-word">Plan<em>.</em></span>
+            <span class="pole-caption">Understand your solar potential.</span>
+            <span class="pole-price-pill"><span>FROM</span> <strong id="hero-plan-price">$124.50</strong> <i aria-hidden="true">→</i></span>
+          </button>
+        </div>
+
+        <!-- Mobile / Quick Focus Segmented Control -->
+        <div class="hero-focus-switch" role="group" aria-label="Switch perspective">
+          <button type="button" data-focus-pick="left">01 · Verify</button>
+          <button type="button" data-focus-pick="center" aria-pressed="true">Solar Core</button>
+          <button type="button" data-focus-pick="right">02 · Plan</button>
+        </div>
+
+        <!-- Bottom Action Dock -->
+        <div class="hero-dock">
+          <div class="hero-dock-left">
+            <span class="dock-label">YOUR PROJECT. YOUR INTERESTS.</span>
+            <span class="dock-sub">A CLEARER PERSPECTIVE</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-orange magnetic" href="#services">
+              <span>Explore services</span>
+            </a>
+            <button class="button button-glass magnetic" type="button" data-open="report">
+              <span>See a sample report</span>
+            </button>
+          </div>
+
+          <div class="hero-dock-right">
+            <button class="scope-chip magnetic" type="button" data-enquire="custom">
+              <span class="scope-chip-icon" aria-hidden="true">✦</span>
+              <span>Not sure? Request a free scope check</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 2 — AN INDEPENDENT PERSPECTIVE & CREDENTIALS
+         ========================================================== -->
+    <section class="statement perspective" id="why" aria-label="Explore our independent approach">
+      <div class="wrap">
+        <div class="perspective-composition">
+          <p class="kicker reveal">AN INDEPENDENT PERSPECTIVE</p>
+
+          <div class="perspective-focus">
+            <div class="perspective-intro">
+              <h2 id="inline-perspective-title">A significant investment.<br><em>A clearer understanding.</em></h2>
+              <p class="perspective-description" id="inline-perspective-description"></p>
+            </div>
+
+            <div class="credential-band">
+              <p class="credential-heading">CREDENTIALS &amp; TRAINING</p>
+              <div class="credential-logos">
+                <figure class="credential-card tilt-card">
+                  <div class="credential-logo">
+                    <img class="reo-logo" src="./reo-wordmark.png" alt="REO Training" width="190" height="58">
+                  </div>
+                  <figcaption>PVsyst &amp; rooftop PV<br>Professional training</figcaption>
+                </figure>
+                <figure class="credential-card credential-featured tilt-card">
+                  <div class="credential-logo">
+                    <img class="pva-logo" src="./nabcep-pva.jpg" alt="NABCEP Photovoltaic Associate" width="126" height="88">
+                  </div>
+                  <figcaption><strong>PV Associate<br>Team credential</strong></figcaption>
+                </figure>
+                <figure class="credential-card tilt-card">
+                  <div class="credential-logo">
+                    <img class="heatspring-logo" src="./heatspring-wordmark.jpg" alt="HeatSpring" width="190" height="88">
+                  </div>
+                  <figcaption>HeatSpring<br>Completed training</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <figure class="perspective-inline-art" aria-hidden="true">
+              <div class="art-frame">
+                <img id="inline-perspective-image" src="./topic-sizing.svg" width="760" height="620" alt="">
+              </div>
+              <figcaption id="inline-perspective-caption"></figcaption>
+            </figure>
+          </div>
+
+          <div class="perspective-topics" role="group" aria-label="Explore assessment topics">
+            <button type="button" id="topic-sizing" aria-pressed="false" data-perspective-detail="sizing">
+              <span class="topic-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 12h16M12 5v14"/></svg></span>
+              <span>Sizing</span>
+              <span class="topic-plus">+</span>
+            </button>
+            <button type="button" id="topic-yield" aria-pressed="false" data-perspective-detail="yield">
+              <span class="topic-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></span>
+              <span>Energy yield</span>
+              <span class="topic-plus">+</span>
+            </button>
+            <button type="button" id="topic-finance" aria-pressed="false" data-perspective-detail="finance">
+              <span class="topic-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5v14h16M7 14l4-4 4 2 5-6"/></svg></span>
+              <span>Financial assumptions</span>
+              <span class="topic-plus">+</span>
+            </button>
+            <button type="button" id="topic-independence" aria-pressed="false" data-perspective-detail="independence">
+              <span class="topic-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4v5c0 4-4 7-8 9-4-2-8-5-8-9V7Z"/><path d="m8 12 3 3 5-6"/></svg></span>
+              <span>Why independent?</span>
+              <span class="topic-plus">+</span>
+            </button>
+            <button type="button" id="topic-credentials" aria-pressed="true" data-perspective-detail="credentials">
+              <span class="topic-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 3 2 4 .5.5 4 2 3-2 3-.5 4-4 .5-3 2-3-2-4-.5-.5-4-2-3 2-3 .5-4 4-.5Z"/><path d="m8 12 3 3 5-6"/></svg></span>
+              <span>Credentials &amp; training</span>
+              <span class="topic-plus">+</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 3 — SERVICES: LIVING SOLAR DAY + ZOOMING SUN
+         ========================================================== -->
+    <section class="services section solar-day" id="services">
+      <div class="service-stage" id="service-stage">
+        <div class="day-atmosphere" aria-hidden="true">
+          <div class="sky-haze"></div>
+          <div class="sky-rays"></div>
+          <div class="day-sun" id="day-sun">
+            <span class="day-sun-corona"></span>
+            <span class="day-sun-ring"></span>
+            <img src="./sun-surface.svg" width="400" height="400" alt="">
+          </div>
+          <div class="day-horizon"></div>
+        </div>
+
+        <div class="wrap service-content">
+          <div class="section-intro reveal">
+            <p class="kicker">FIND YOUR STARTING POINT</p>
+            <h2>The right advice.<br><em>For your next step.</em></h2>
+            <p class="intro-sub">Three services. One independent perspective.</p>
+          </div>
+
+          <div class="market-picker reveal">
+            <span class="market-label" id="market-label">Where is your project?</span>
+            <div class="market-options" role="group" aria-labelledby="market-label">
+              <span class="market-thumb" aria-hidden="true"></span>
+              <button type="button" data-market="US" aria-pressed="true">United States</button>
+              <button type="button" data-market="ID" aria-pressed="false">Indonesia</button>
+            </div>
+            <p class="market-context" id="market-context"></p>
+          </div>
+
+          <div class="service-list">
+            <article class="service-card tilt-card reveal" data-service="verify" role="button" tabindex="0" aria-label="Explore ARTA Verify details" aria-haspopup="dialog">
+              <div class="card-sheen" aria-hidden="true"></div>
+              <div class="service-top">
+                <span>HAVE A QUOTE?</span>
+                <span class="card-corner" aria-hidden="true">+</span>
+              </div>
+              <div class="service-icon">
+                <img src="./arta-verify-icon.png" alt="" width="160" height="160" loading="lazy" decoding="async">
+              </div>
+              <div class="service-bottom">
+                <div>
+                  <h3>Verify.</h3>
+                  <p>Know what you’re buying.</p>
+                </div>
+                <div class="starting">FROM <strong>$74.50</strong></div>
+              </div>
+            </article>
+
+            <article class="service-card tilt-card reveal" data-service="plan" role="button" tabindex="0" aria-label="Explore ARTA Plan details" aria-haspopup="dialog">
+              <div class="card-sheen" aria-hidden="true"></div>
+              <div class="service-top">
+                <span>STARTING FRESH?</span>
+                <span class="card-corner" aria-hidden="true">+</span>
+              </div>
+              <div class="service-icon sun-icon">
+                <img src="./arta-plan-icon.png" alt="" width="160" height="160" loading="lazy" decoding="async">
+              </div>
+              <div class="service-bottom">
+                <div>
+                  <h3>Plan.</h3>
+                  <p>Understand your solar potential.</p>
+                </div>
+                <div class="starting">FROM <strong>$124.50</strong></div>
+              </div>
+            </article>
+
+            <article class="service-card tilt-card reveal" data-service="custom" role="button" tabindex="0" aria-label="Explore ARTA Custom details" aria-haspopup="dialog">
+              <div class="card-sheen" aria-hidden="true"></div>
+              <div class="service-top">
+                <span>A DIFFERENT QUESTION?</span>
+                <span class="card-corner" aria-hidden="true">+</span>
+              </div>
+              <div class="service-icon wave-icon">
+                <img src="./arta-custom-icon.png" alt="" width="160" height="160" loading="lazy" decoding="async">
+              </div>
+              <div class="service-bottom">
+                <div>
+                  <h3>Custom.</h3>
+                  <p>A scope built around your project.</p>
+                </div>
+                <div class="starting"><strong>Let’s discuss</strong></div>
+              </div>
+            </article>
+          </div>
+
+          <p class="service-footnote reveal">Starting prices in USD. Final fixed price confirmed after a free scope check.</p>
+
+          <div class="service-calculator-link reveal">
+            <button class="button button-day magnetic" type="button" data-calculate="verify">
+              <span>Learn more about pricing</span>
+            </button>
+          </div>
+
+          <div class="tracker-ground reveal">
+            <div class="tracker-readout" translate="no">
+              <span>SOLAR TRACKER</span>
+              <b id="tracker-angle-label">-28°</b>
+            </div>
+            <div class="solar-tracker" aria-hidden="true">
+              <div class="tracker-shadow"></div>
+              <div class="tracker-foot"></div>
+              <div class="tracker-mast"></div>
+              <div class="tracker-array">
+                <i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 4 — THE DELIVERABLE (3D INTERACTIVE REPORT DECK)
+         ========================================================== -->
+    <section class="report section" id="report">
+      <div class="wrap report-grid">
+        <div class="report-copy">
+          <p class="kicker reveal">THE DELIVERABLE</p>
+          <h2 class="reveal">The detail.<br><em>Made useful.</em></h2>
+          <p class="reveal">Your findings, assumptions, and next steps. In one considered report.</p>
+          <button class="button button-dark magnetic reveal" type="button" data-open="report">
+            <span>Explore the sample report</span>
+          </button>
+          <small class="reveal">Illustrative preview. No client results or measured savings shown.</small>
+        </div>
+
+        <button class="report-stack" id="report-stack" type="button" data-open="report" aria-label="Open illustrative report preview">
+          <span class="sheet sheet-back"></span>
+          <span class="sheet sheet-middle"></span>
+          <span class="sheet sheet-front">
+            <span class="sheet-glare" aria-hidden="true"></span>
+            <span class="sheet-head">
+              <span class="mini-brand">ARTA <b>SOLAR</b></span>
+              <span>ADVISORY / SAMPLE</span>
+            </span>
+            <span class="sheet-kicker">INDEPENDENT REVIEW</span>
+            <span class="sheet-title">Solar Proposal<br>Assessment<span>.</span></span>
+            <span class="sheet-description">A clearer picture of the system behind your quote.</span>
+            <span class="sheet-divider"></span>
+            <span class="sheet-line"><b>01</b> System &amp; equipment <i></i></span>
+            <span class="sheet-line"><b>02</b> Energy assumptions <i></i></span>
+            <span class="sheet-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sheet-line"><b>03</b> Financial outlook <i></i></span>
+            <span class="sheet-footer">ILLUSTRATIVE REPORT — NOT A CLIENT PROJECT</span>
+          </span>
+          <span class="report-hover">EXPLORE REPORT +</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 5 — A SIMPLE PROCESS
+         ========================================================== -->
+    <section class="steps section" id="process">
+      <div class="wrap">
+        <p class="kicker reveal">A SIMPLE PROCESS</p>
+        <h2 class="reveal">From question to clarity.</h2>
+        <div class="process-pills reveal">
+          <details class="smooth-accordion" open>
+            <summary>
+              <span class="step-index" translate="no">01</span>
+              <span class="step-label">Share your project</span>
+              <span class="accordion-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="accordion-body">
+              <p>Tell us your location, what you want to understand, and what documents are available. No call is required to make an enquiry.</p>
+            </div>
+          </details>
+          <details class="smooth-accordion">
+            <summary>
+              <span class="step-index" translate="no">02</span>
+              <span class="step-label">Agree the scope</span>
+              <span class="accordion-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="accordion-body">
+              <p>We confirm the deliverables, fixed fee, required inputs, and delivery schedule. A free 10–15 minute scoping call is available if helpful.</p>
+            </div>
+          </details>
+          <details class="smooth-accordion">
+            <summary>
+              <span class="step-index" translate="no">03</span>
+              <span class="step-label">Receive your assessment</span>
+              <span class="accordion-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="accordion-body">
+              <p>We review the agreed information and prepare your report. Verify typically takes 3–5 business days; Plan 4–6, after complete inputs.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 6 — ABOUT ARTA
+         ========================================================== -->
+    <section class="about-story section" id="about">
+      <div class="wrap">
+        <div class="about-toolbar reveal">
+          <p class="kicker">ABOUT ARTA</p>
+          <div class="about-tabs" role="tablist" aria-label="Learn about ARTA">
+            <span class="about-tab-thumb" aria-hidden="true"></span>
+            <button type="button" role="tab" id="about-tab-background" data-about-panel="background" aria-controls="about-copy" aria-selected="true">Our background</button>
+            <button type="button" role="tab" id="about-tab-method" data-about-panel="method" aria-controls="about-copy" aria-selected="false">Our approach</button>
+          </div>
+        </div>
+
+        <div class="about-story-grid">
+          <div class="reveal" id="about-copy" role="tabpanel" aria-labelledby="about-tab-background">
+            <h2 id="about-title">Indonesian roots.<br><em>A wider perspective.</em></h2>
+            <p class="about-description" id="about-description">Our founders work across solar and wind, with consulting experience at a Beijing-based renewable energy consultancy of around 200 people.</p>
+
+            <div class="about-country-route" aria-label="Indonesian roots and Beijing consulting experience">
+              <span class="country-place">
+                <svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#d9383b" d="M0 0h30v10H0z"/></svg>
+                <span>Indonesia</span>
+              </span>
+              <span class="route-line" aria-hidden="true"></span>
+              <span class="country-place">
+                <svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#cf3440" d="M0 0h30v20H0z"/><path fill="#ffda60" d="m5 3 1 2.5 2.6.2-2 1.7.6 2.6L5 8.6 2.8 10l.6-2.6-2-1.7L4 5.5Zm5-1 .4 1 1 .1-.8.7.2 1-1-.5-.9.5.2-1-.8-.7 1-.1Zm3 3 .4 1 1 .1-.8.7.2 1-1-.5-.9.5.2-1-.8-.7 1-.1Zm0 4 .4 1 1 .1-.8.7.2 1-1-.5-.9.5.2-1-.8-.7 1-.1Zm-3 3 .4 1 1 .1-.8.7.2 1-1-.5-.9.5.2-1-.8-.7 1-.1Z"/></svg>
+                <span>Beijing</span>
+              </span>
+            </div>
+
+            <div class="about-proof" id="about-points"></div>
+
+            <a class="about-social" href="https://www.instagram.com/artasurya_nusantara/" target="_blank" rel="noopener noreferrer">
+              <span>Follow our work · @artasurya_nusantara</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+            </a>
+          </div>
+
+          <figure class="about-photo reveal">
+            <span class="about-photo-tag" id="about-panel-label">BACKGROUND</span>
+            <div class="about-photo-image-wrap">
+              <img id="about-photo-image" src="./about-beijing.jpg" alt="A real photograph of the western Beijing skyline" width="1280" height="678" loading="lazy" decoding="async">
+            </div>
+            <figcaption>
+              <span class="about-photo-caption" id="about-photo-caption">Beijing, China · reference photograph</span>
+              <div class="photo-attribution">
+                <a id="about-photo-credit" href="https://commons.wikimedia.org/wiki/File:Skyline_of_western_Beijing.jpg" target="_blank" rel="noopener noreferrer">Picrazy2 · CC BY-SA 4.0</a>
+                <a id="about-photo-license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Photo licence</a>
+                <span>Display crop; reference image, not an ARTA project.</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="about-footer-note reveal">Independent, document-based advice. No installer or equipment sales commissions.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 7 — FAQ
+         ========================================================== -->
+    <section class="faq section" id="faq">
+      <div class="wrap faq-grid">
+        <div>
+          <p class="kicker reveal">FAQ</p>
+          <h2 class="reveal">A few things<br><em>to know.</em></h2>
+        </div>
+        <div class="faq-items reveal">
+          <details class="smooth-accordion">
+            <summary><span>Do you install solar panels?</span><span class="accordion-plus" aria-hidden="true">+</span></summary>
+            <div class="accordion-body"><p>No. We provide independent technical and financial advice, and do not receive installer commissions.</p></div>
+          </details>
+          <details class="smooth-accordion">
+            <summary><span>Can you help if I don't have a quote?</span><span class="accordion-plus" aria-hidden="true">+</span></summary>
+            <div class="accordion-body"><p>Yes. ARTA Plan provides preliminary sizing and a system concept. It is not a permit-ready design.</p></div>
+          </details>
+          <details class="smooth-accordion">
+            <summary><span>Can you guarantee savings or production?</span><span class="accordion-plus" aria-hidden="true">+</span></summary>
+            <div class="accordion-body"><p>No. Forecasts depend on weather, site conditions, usage, tariffs, equipment, and installation quality. We explain assumptions and uncertainty.</p></div>
+          </details>
+          <details class="smooth-accordion">
+            <summary><span>Can you inspect or certify my system?</span><span class="accordion-plus" aria-hidden="true">+</span></summary>
+            <div class="accordion-body"><p>Our initial assessments are remote and document-based. On-site testing, permits, and statutory certification need qualified local professionals.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 8 — CONTACT / YOUR NEXT STEP
+         ========================================================== -->
+    <section class="contact section" id="contact">
+      <div class="contact-horizon" aria-hidden="true"></div>
+      <div class="wrap contact-grid">
+        <div>
+          <p class="kicker reveal">YOUR NEXT STEP</p>
+          <h2 class="reveal">Your next solar decision.<br><span>Let’s look closer.</span></h2>
+          <p class="reveal">Start with a free scope check. We’ll confirm the right service and fixed fee.</p>
+          <div class="contact-tag reveal">OPTIONAL FREE 10–15 MINUTE SCOPING CALL</div>
+        </div>
+        <div class="contact-panel reveal">
+          <h3>Start with your project.</h3>
+          <p>Choose a service to prepare your enquiry.</p>
+          <div class="contact-options">
+            <button type="button" data-enquire="verify"><span>ARTA Verify</span><i aria-hidden="true">+</i></button>
+            <button type="button" data-enquire="plan"><span>ARTA Plan</span><i aria-hidden="true">+</i></button>
+            <button type="button" data-enquire="custom"><span>ARTA Custom</span><i aria-hidden="true">+</i></button>
+          </div>
+          <p class="contact-disclaimer">Enquiry delivery is not connected in this local preview. No information is sent.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#top" aria-label="ARTA Solar home">
+          <img src="./arta-logo.png" alt="ARTA" width="133" height="52">
+        </a>
+        <p>Independent solar advice.<br>Clearer decisions.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#report">Report</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="wrap legal">
+      <p>ARTA Solar provides document-based advisory within an agreed scope. Reports do not replace licensed engineering, electrical or structural work, permits, inspections, or professional sign-off. Estimates depend on assumptions and uncertainty.</p>
+      <span>© <span id="year">2026</span> Arta Solar Consulting.</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="detail-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-close aria-label="Close dialog">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</body>
+</html>
